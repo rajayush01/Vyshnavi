@@ -105,6 +105,19 @@ const HorizontalProductScroll: React.FC<HorizontalProductScrollProps> = ({
     : undefined;
   const gallery = active ? getGallery(active.item, activeSelectedVariant) : [];
 
+
+
+  // Auto-scroll product images every 3 seconds
+useEffect(() => {
+  if (gallery.length <= 1 || isLightboxOpen) return;
+
+  const interval = setInterval(() => {
+    setActivePhoto((prev) => (prev + 1) % gallery.length);
+  }, 3000);
+
+  return () => clearInterval(interval);
+}, [gallery.length, current, selectedVariantIndex, isLightboxOpen]);
+
   const goPrev = useCallback(() => setCurrent((c) => Math.max(0, c - 1)), []);
   const goNext = useCallback(
     () => setCurrent((c) => Math.min(entries.length - 1, c + 1)),

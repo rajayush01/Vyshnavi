@@ -22,12 +22,16 @@ const Home = () => {
       <HeroSection />
       {/* <TrustCards /> */}
 
+        <HorizontalProductScroll />
+
       <DairyProductShowcase />
+
+     
             <CurveDivider color={SKY} flip/>
 
       <Stats />
       <CurveDivider color={SKY} />
-      <HorizontalProductScroll />
+     
       <CurveDivider color={SKY} flip />
 
       {/* <ProductCategories /> */}
