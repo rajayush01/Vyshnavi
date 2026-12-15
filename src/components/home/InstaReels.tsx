@@ -236,9 +236,9 @@ const SAMPLE_VIDEOS = [
     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     thumbnail: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=600&fit=crop',
     username: '@vyshnavi_dairy',
-    caption: 'How to spot palm oil & vanaspati adulteration in Ghee - and how we test every batch! 🫙',
-    likes: '24.5K',
-    comments: '1.2K',
+    caption: 'Sahi Jaanega India 🫙 — How to spot palm oil & vanaspati adulteration in ghee. We test every batch so you don\'t have to guess.',
+    likes: '—',
+    comments: '—',
     avatar: 'https://i.pravatar.cc/150?img=1',
   },
   {
@@ -246,9 +246,9 @@ const SAMPLE_VIDEOS = [
     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
     thumbnail: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=600&fit=crop',
     username: '@vyshnavi_dairy',
-    caption: 'Real Milk Paneer vs. Palm-Oil Analogue Paneer: What every family should check on the label 🧀',
-    likes: '18.3K',
-    comments: '892',
+    caption: 'Sahi Jaanega India 🧀 — Real Milk Malai Paneer vs. Analogue Paneer. What to check on the label before you buy.',
+    likes: '—',
+    comments: '—',
     avatar: 'https://i.pravatar.cc/150?img=2',
   },
   {
@@ -256,9 +256,9 @@ const SAMPLE_VIDEOS = [
     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     thumbnail: 'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=400&h=600&fit=crop',
     username: '@vyshnavi_dairy',
-    caption: 'Inside our automated machinery & quality lab: How milk goes from procurement center to sealed pack 🥛',
-    likes: '31.7K',
-    comments: '2.1K',
+    caption: 'Sahi Jaanega India 🏭 — Inside our ISO 22000:2018 certified plant in Khammam. From procurement center to sealed pack.',
+    likes: '—',
+    comments: '—',
     avatar: 'https://i.pravatar.cc/150?img=3',
   },
   {
@@ -266,9 +266,9 @@ const SAMPLE_VIDEOS = [
     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     thumbnail: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=600&fit=crop',
     username: '@vyshnavi_dairy',
-    caption: '25+ years of making unadulterated dairy affordable for every middle-class kitchen ❤️',
-    likes: '42.1K',
-    comments: '3.4K',
+    caption: 'Sahi Jaanega India 💰 — Why pure dairy should not cost ₹2,000 a litre. 25+ years of honest pricing for every kitchen.',
+    likes: '—',
+    comments: '—',
     avatar: 'https://i.pravatar.cc/150?img=4',
   },
 ];
@@ -339,14 +339,18 @@ export default function InstaReelsGrid() {
                 </button>
 
                 <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
-                  <div className="flex items-center gap-1 text-white text-xs font-semibold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
-                    <Heart size={12} />
-                    <span>{video.likes}</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-white text-xs font-semibold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
-                    <MessageCircle size={12} />
-                    <span>{video.comments}</span>
-                  </div>
+                  {video.likes !== '—' && (
+                    <div className="flex items-center gap-1 text-white text-xs font-semibold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
+                      <Heart size={12} />
+                      <span>{video.likes}</span>
+                    </div>
+                  )}
+                  {video.comments !== '—' && (
+                    <div className="flex items-center gap-1 text-white text-xs font-semibold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
+                      <MessageCircle size={12} />
+                      <span>{video.comments}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="absolute bottom-3 left-3 right-3 z-20">

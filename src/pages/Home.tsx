@@ -10,6 +10,7 @@ import BulkOrderBanner from "@/components/home/BulkOrderBanner";
 import { CurveDivider, SKY} from "@/components/home/Shared";
 // import TrustCards from "@/components/home/TrustCards";
 import InstaReelsGrid from "@/components/home/InstaReels";
+import DemocratisePurity from "@/components/home/DemocratisePurity";
 import DairyProductShowcase from "@/components/home/DairyProductShowcase";
 
 const Home = () => {
@@ -46,6 +47,7 @@ const Home = () => {
 
       <HappyFolks />
 
+      <DemocratisePurity />
 
       <BulkOrderBanner />
     </main>

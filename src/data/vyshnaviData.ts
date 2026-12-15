@@ -933,9 +933,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 103,
         name: "Gold Rich (Purple)",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/GRP1.png",
-        description: "Bite-sized & wholesome",
+        description: "Consistent creaminess daily",
         content:
-          "Available in handy 125 ml and 500 ml packs, Gold Plus is ideal for on-the-go freshness without compromising on nutrition.",
+          "Available in convenient everyday packs, Gold Rich delivers consistent creaminess and full nutrition for tea, curd setting, and daily family use.",
         variants: [
           
         ],
@@ -1001,9 +1001,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 109,
         name: "Chai Special Milk",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/CS1.png",
-        description: "Straight from the cow",
+        description: "Rich & thick for strong chai",
         content:
-          "Pure, unadulterated cow milk with its characteristic golden tinge and naturally occurring A2 proteins. Closest to what leaves the udder.",
+          "Rich, thick, lab-tested milk specially standardised for strong, creamy tea and coffee. High cup yield without splitting — zero adulterants or preservatives.",
         variants: [
           
         ],
@@ -1030,11 +1030,11 @@ export const CATEGORIES: ProductCategory[] = [
     items: [
       {
         id: 201,
-        name: "2 Mini Curd Pouch",
+        name: "Mini Curd Pouch",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/2mcp1.png",
-        description: "Live-culture classic",
+        description: "Twin-pack probiotic pouch",
         content:
-          "Set fresh every morning from our own toned milk. Rich in live probiotics, it supports gut health and makes the creamiest lassi or raita.",
+          "Set fresh every morning from our own toned milk. Rich in live probiotics, it supports gut health and makes the creamiest lassi or raita. Sold as a convenient twin pouch pack.",
         variants: [
           // { size: "80 g", packType: "pouch", price: 10 },
           // { size: "120 g", packType: "pouch", price: 15 },
@@ -1069,11 +1069,11 @@ export const CATEGORIES: ProductCategory[] = [
       },
       {
         id: 203,
-        name: "Healthy Curd boc",
+        name: "Healthy Curd Bucket",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/HC1.png",
-        description: "Thick & wholesome",
+        description: "Thick & wholesome bucket",
         content:
-          "Set from standardised milk for a consistently rich texture. A reliable staple for everyday meals — thick enough to cut with a spoon.",
+          "Set from standardised milk for a consistently rich texture. Packed in a resealable bucket format — a reliable staple for large families, daily cooking, and raita.",
         variants: [
           
         ],
@@ -1150,9 +1150,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 302,
         name: "Lassi",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/l1.png",
-        description: "Sweet & dreamy",
+        description: "Thick & chilled sweet lassi",
         content:
-          "Thick, cold, and sweetened with real vanilla. Our Vanilla Lassi is a dessert disguised as a drink — perfect with or after a meal.",
+          "Thick, chilled sweet lassi made from fresh probiotic curd. No artificial flavours, no preservatives — just pure dairy goodness in every sip.",
         variants: [
           
         ],
@@ -1259,9 +1259,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 402,
         name: "Malai Paneer(1000gms)",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/mp103.png",
-        description: "Guilt-free protein",
+        description: "Rich 1 kg block for caterers",
         content:
-          "All the protein of traditional paneer, at a fraction of the fat. Made from toned milk and cold-pressed for a firm, satisfying texture.",
+          "Soft, rich Malai Paneer made strictly from 100% real milk — never palm-oil analogue or vegetable-fat substitutes. Holds shape perfectly in gravies and tikkas.",
         variants: [
           
         ],
@@ -1272,9 +1272,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 403,
         name: "Malai Paneer (Puffed) 200gms",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/mp2m3.png",
-        description: "Guilt-free protein",
+        description: "Soft puffed cubes — 200 g",
         content:
-          "All the protein of traditional paneer, at a fraction of the fat. Made from toned milk and cold-pressed for a firm, satisfying texture.",
+          "Soft, rich Malai Paneer made strictly from 100% real milk — never palm-oil analogue or vegetable-fat substitutes. Holds shape perfectly in gravies and tikkas.",
         variants: [
           
         ],
@@ -1285,9 +1285,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 404,
         name: "Malai Paneer (Puffed) 1000gms",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/mp103.png",
-        description: "Guilt-free protein",
+        description: "Puffed 1 kg — caterer pack",
         content:
-          "All the protein of traditional paneer, at a fraction of the fat. Made from toned milk and cold-pressed for a firm, satisfying texture.",
+          "Soft, rich Malai Paneer made strictly from 100% real milk — never palm-oil analogue or vegetable-fat substitutes. Holds shape perfectly in gravies and tikkas.",
         variants: [
           
         ],
@@ -1298,9 +1298,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 405,
         name: "Malai Paneer (Puffed) 500gms",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/mp500P1.png",
-        description: "Guilt-free protein",
+        description: "Puffed cubes — 500 g",
         content:
-          "All the protein of traditional paneer, at a fraction of the fat. Made from toned milk and cold-pressed for a firm, satisfying texture.",
+          "Soft, rich Malai Paneer made strictly from 100% real milk — never palm-oil analogue or vegetable-fat substitutes. Holds shape perfectly in gravies and tikkas.",
         variants: [
           
         ],
@@ -1311,9 +1311,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 406,
         name: "Malai Paneer(200gms)",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/MP200P1.png",
-        description: "Guilt-free protein",
+        description: "Everyday 200 g pack",
         content:
-          "All the protein of traditional paneer, at a fraction of the fat. Made from toned milk and cold-pressed for a firm, satisfying texture.",
+          "Soft, rich Malai Paneer made strictly from 100% real milk — never palm-oil analogue or vegetable-fat substitutes. Holds shape perfectly in gravies and tikkas.",
         variants: [
           
         ],
@@ -1331,7 +1331,7 @@ export const CATEGORIES: ProductCategory[] = [
     tagline: "CHURNED TO GOLD",
     subtitle: "TRADITIONAL MAKHAN",
     showcase: {
-      badge: "REAL MILK PROTEIN",
+      badge: "100% REAL MILK FAT • ZERO VEGETABLE OIL",
       eyebrow: "NO ANALOGUE / NO VEGETABLE FAT",
       title: "Butter",
       description: "SOFT & FRESH",
@@ -1369,8 +1369,8 @@ export const CATEGORIES: ProductCategory[] = [
     name: "Khova",
     color: "bg-brown-50",
     accentHex: "#964B00",
-    tagline: "CHURNED TO GOLD",
-    subtitle: "TRADITIONAL MAKHAN",
+    tagline: "PURE MILK SOLIDS",
+    subtitle: "RICH & GRANULAR",
     showcase: {
       badge: "TRADITIONAL TASTE",
       eyebrow: "MADE WITH VYSHNAVI GHEE",
@@ -1383,9 +1383,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 801,
         name: "Khova 1000 g",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k102.png",
-        description: "Table-ready gold",
+        description: "Pure milk solids — 1 kg",
         content:
-          "Slow-churned from fresh cream. Spreads effortlessly straight from the fridge and brings a rich, grassy flavour to everything from toast to tadka.",
+          "Pure milk khova reduced from lab-tested fresh milk with zero starch, maida, or palm oil. Rich, granular, and ideal for making sweets, barfis, and halwa at home.",
         variants: [],
         gallery: ["https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k101.png", "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k102.png", "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k103.png", "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k104.png"],
         tag: "Best Seller",
@@ -1396,9 +1396,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 802,
         name: "Khova 500 g",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k502.png",
-        description: "Baker's favourite",
+        description: "Pure milk solids — 500 g",
         content:
-          "The go-to for avid bakers and professional kitchens. 500 g of the same premium churned butter in a value pack that lasts.",
+          "Pure milk khova reduced from lab-tested fresh milk with zero starch, maida, or palm oil. Rich, granular, and ideal for making sweets, barfis, and halwa at home.",
         variants: [],
         gallery: ["https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k501.png", "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k502.png", "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k503.png", "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/k504.png"],
       },
@@ -1411,7 +1411,7 @@ export const CATEGORIES: ProductCategory[] = [
     color: "bg-amber-50",
     accentHex: "#b45309",
     tagline: "LIQUID GOLD",
-    subtitle: "BILONA CHURNED",
+    subtitle: "100% PURE MILK FAT • ZERO PALM OIL",
     showcase: {
       badge: "ALL SIZES",
       eyebrow: "ZERO PALM OIL",
@@ -1427,7 +1427,7 @@ export const CATEGORIES: ProductCategory[] = [
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/CG5m1.png",
         description: "Golden granular texture & homemade aroma • Zero palm or vegetable oil ",
         content:
-          "Made from the milk of indigenous desi cows via the traditional bilona method. Rich in A2 beta-casein proteins, butyric acid, and a divine aroma that fills the kitchen.",
+          "Pure, granular cow ghee made from 100% fresh milk fat in our ISO 22000:2018 automated plant. Lab-tested for zero palm oil and zero vanaspati at honest family prices. The natural granular texture and golden colour are signs of genuine purity — not additives.",
         variants: [
           {
             size: "50 ml Jar",
@@ -1513,7 +1513,7 @@ export const CATEGORIES: ProductCategory[] = [
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/BG2m1.png",
         description: "Rich, dense & aromatic for rotis and mithai • Zero vanaspati or palm oil ",
         content:
-          "Crafted from buffalo cream, this ghee has a higher fat content and a deeply rich, nutty aroma. Ideal for festive cooking and traditional sweets.",
+          "Batch-tested for 99.7%+ milk fat with zero vegetable oil or vanaspati. Rich, dense buffalo ghee with a deeply nutty aroma — ideal for daily rotis, tadka, and festive mithais.",
         variants: [
           { size: "10 ml Sachet", price: 10 },
           { size: "500 ml Pouch", price: 405 },
@@ -1586,9 +1586,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 701,
         name: "Sweet Box 300gm",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/sweet3m1.png",
-        description: "Slow-simmered silk",
+        description: "Traditional Mysore Pak — 300 g",
         content:
-          "Rich condensed milk dessert simmered for hours with saffron, cardamom, and crushed nuts. A festive classic, made fresh every batch — never from concentrate.",
+          "Traditional Mysore Pak and festive sweets made with pure Vyshnavi Cow Ghee — zero palm oil. Prepared fresh in small batches using time-tested recipes.",
         variants: [
           
         ],
@@ -1613,9 +1613,9 @@ export const CATEGORIES: ProductCategory[] = [
         id: 703,
         name: "Sweet Box 1000gm",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/Sweet101.png",
-        description: "Melt-in-mouth rounds",
+        description: "Festive sweet box — 1 kg",
         content:
-          "Soft, cardamom-scented milk pedas made from fresh khova. Each piece is hand-shaped and lightly dusted with pistachio for a celebratory finish.",
+          "Traditional Mysore Pak and festive sweets made with pure Vyshnavi Cow Ghee — zero palm oil. The 1 kg box is ideal for gifting, weddings, and bulk festive orders.",
         variants: [
           
         ],
@@ -1641,18 +1641,18 @@ export const CATEGORIES: ProductCategory[] = [
   {
     key: "water",
     name: "Water Bottle",
-    color: "bg-pink-50",
-    accentHex: "#be185d",
-    tagline: "HANDCRAFTED MITHAIS",
-    subtitle: "MADE WITH LOVE",
+    color: "bg-sky-50",
+    accentHex: "#0369a1",
+    tagline: "PURE & HYGIENIC DRINKING WATER",
+    subtitle: "MULTI-STAGE PURIFIED & SEALED",
     items: [
       {
         id: 901,
-        name: "Water Botle 300ml",
+        name: "Water Bottle 300 ml",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/water3m1.png",
-        description: "Slow-simmered silk",
+        description: "Pocket-sized pure water",
         content:
-          "Rich condensed milk dessert simmered for hours with saffron, cardamom, and crushed nuts. A festive classic, made fresh every batch — never from concentrate.",
+          "Multi-stage purified drinking water, hygienically sealed. Zero contaminants, zero additives. Ideal for events, retail counters, and on-the-go hydration.",
         variants: [
           
         ],
@@ -1663,24 +1663,21 @@ export const CATEGORIES: ProductCategory[] = [
       },
       {
         id: 902,
-        name: "Water Bottle 500ml",
+        name: "Water Bottle 500 ml",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/Water5m1.png",
-        description: "Mawa magic",
+        description: "Standard pure water bottle",
         content:
-          "Pure evaporated milk solids, traditionally called mawa. The building block of Indian sweets — used in halwa, barfis, and gulab jamun. Fresh, never frozen.",
-        variants: [
-          // { size: "200 g", price: 120 },
-          // { size: "500 g", price: 280 },
-        ],
+          "Multi-stage purified drinking water, hygienically sealed. Zero contaminants, zero additives. The standard choice for offices, events, and retail.",
+        variants: [],
         gallery: ["https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/Water5m1.png"],
       },
       {
         id: 903,
-        name: "Water Bottle 1liter",
+        name: "Water Bottle 1 L",
         image: "https://pub-5910ba650a5b4f4ba76486d5a3630c49.r2.dev/vaishnavi-data/water101.png",
-        description: "Melt-in-mouth rounds",
+        description: "1-litre pure water bottle",
         content:
-          "Soft, cardamom-scented milk pedas made from fresh khova. Each piece is hand-shaped and lightly dusted with pistachio for a celebratory finish.",
+          "Multi-stage purified drinking water, hygienically sealed. Zero contaminants, zero additives. Ideal for catering, events, and large-format retail distribution.",
         variants: [
           
         ],

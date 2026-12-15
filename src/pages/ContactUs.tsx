@@ -168,18 +168,22 @@ const ContactUs: React.FC = () => {
     setIsSubmitting(true);
     setFeedback("");
 
-    const formData = { name, email, phone, service, message };
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/contact/contact`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      const data = await response.json();
+    const formData = new FormData();
+    formData.append("form-name", "contact");
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("phone", phone);
+    formData.append("service", service);
+    formData.append("message", message);
 
-      if (data.success) {
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData as any).toString(),
+      });
+
+      if (response.ok) {
         setFeedback("Message sent! Our team will get back to you within 24 hours.");
         setName("");
         setEmail("");
@@ -188,13 +192,11 @@ const ContactUs: React.FC = () => {
         setMessage("");
         setErrors({});
       } else {
-        setFeedback(
-          data.message || "Couldn't send your message. Please try again."
-        );
+        setFeedback("Couldn't send your message. Please try again or call us on +91 89777 48444.");
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      setFeedback("Something went wrong. Please try again in a moment.");
+      setFeedback("Something went wrong. Please try again or call us on +91 89777 48444.");
     } finally {
       setIsSubmitting(false);
     }
@@ -338,7 +340,7 @@ const ContactUs: React.FC = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              Get in Touch with Vyshnavi Dairy
+              Get in Touch with Sri Vyshnavi Foods
             </motion.h1>
 
             <motion.p
@@ -347,8 +349,9 @@ const ContactUs: React.FC = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              Farm-fresh milk, A2 ghee, and dairy products delivered with care. Whether it's a
-              bulk order, a subscription, or just a question — we'd love to hear from you.
+              Pure, lab-tested milk, curd, malai paneer, ghee, and traditional sweets — zero
+              palm oil, zero adulteration. Reach out for household orders, festive bulk tins, or
+              retail distributorship.
             </motion.p>
           </motion.div>
         </div>
@@ -385,19 +388,18 @@ const ContactUs: React.FC = () => {
           {/* Contact Information */}
           <motion.div ref={infoRef} initial="hidden" animate={infoControls} variants={staggerContainer}>
             <motion.div variants={staggerItem}>
-              <h2 className="text-4xl font-bold text-slate-900 mb-2">Vyshnavi Dairy</h2>
+              <h2 className="text-4xl font-bold text-slate-900 mb-2">Sri Vyshnavi Foods Pvt. Ltd.</h2>
               <h3 className="text-2xl font-semibold text-sky-600 mb-4">
-                Pure & Fresh, Straight From the Farm
+                ISO 22000:2018 Certified Dairy — Khammam, Telangana
               </h3>
               <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                We're a family-run dairy bringing farm-fresh milk, A2 ghee, paneer, and curd to
-                homes and businesses. Every batch is sourced daily, processed hygienically, and
-                delivered with the same care we'd want for our own family.
+                25+ years of honest dairy production — combining verified procurement centers,
+                strict batch-wise lab testing, and 100% contactless automated machinery to deliver
+                pure milk, ghee, paneer, and curd at everyday family prices.
               </p>
               <div className="bg-sky-50 border-l-4 border-cyan-500 p-4 mb-8 rounded-r-lg">
                 <p className="text-sky-900 font-medium">
-                  We treat every drop of milk the way it deserves to be treated — with patience,
-                  cleanliness, and respect for where it came from.
+                  Zero palm oil. Zero adulteration. Every batch lab-tested before it leaves our plant.
                 </p>
               </div>
             </motion.div>
@@ -406,27 +408,38 @@ const ContactUs: React.FC = () => {
               {[
                 {
                   icon: MapPin,
-                  title: 'Visit Our Farm & Store',
-                  details: ['Vyshnavi Dairy Farm', 'Main Road, [Village/Town], [District]', '[State] — [PIN Code], India'],
+                  title: 'Corporate Office & Plant',
+                  details: [
+                    'Sy. 254/A, Gundrathimadugu (V), Konijerla (M)',
+                    'Wyra, Khammam – 507165, Telangana',
+                  ],
                   color: 'bg-cyan-500',
                 },
                 {
+                  icon: MapPin,
+                  title: 'Hyderabad Office & Parlour',
+                  details: [
+                    'Laxmi Nagar Colony, Hyderabad – 500074',
+                    'Vyshnavi Dairy Parlour, Badi Chowdi, Hyderabad',
+                  ],
+                  color: 'bg-blue-500',
+                },
+                {
                   icon: Phone,
-                  title: 'Call Us',
-                  details: ['+91 [XXXXX XXXXX]', 'Daily, 6:00 AM – 8:00 PM'],
+                  title: 'Phone / WhatsApp',
+                  details: [
+                    '+91 89777 48444',
+                    '+91 84658 69663',
+                    '+91 87492 93399',
+                    'Daily, 7:00 AM – 8:00 PM',
+                  ],
                   color: 'bg-sky-500',
                 },
                 {
                   icon: Mail,
                   title: 'Email Us',
-                  details: ['hello@vyshnavidairy.com', 'orders@vyshnavidairy.com'],
+                  details: ['hello@vyshnavi.in'],
                   color: 'bg-blue-600',
-                },
-                {
-                  icon: Clock,
-                  title: 'Delivery Hours',
-                  details: ['Morning delivery: 5:30 AM – 8:00 AM', 'Evening delivery: 5:00 PM – 7:00 PM'],
-                  color: 'bg-slate-600',
                 },
               ].map((item, index) => (
                 <motion.div key={index} variants={staggerItem} className="group" whileHover={{ x: 10 }}>
@@ -541,7 +554,9 @@ const ContactUs: React.FC = () => {
                   </p>
                 </motion.div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" name="contact" data-netlify="true" data-netlify-honeypot="bot-field">
+                  <input type="hidden" name="form-name" value="contact" />
+                  <input type="hidden" name="bot-field" />
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -671,13 +686,12 @@ const ContactUs: React.FC = () => {
                       className="w-full px-4 py-3 border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all duration-200 bg-white/70 backdrop-blur-sm"
                     >
                       <option value="">Select an option</option>
-                      <option value="A2 Ghee & Product Inquiry">A2 Ghee & Product Inquiry</option>
-                      <option value="Milk Subscription">Milk Subscription / Home Delivery</option>
-                      <option value="Bulk & Wholesale Orders">Bulk & Wholesale Orders</option>
-                      <option value="Retail Store Inquiry">Retail Store Inquiry</option>
-                      <option value="Corporate & Festival Gifting">Corporate & Festival Gifting</option>
-                      <option value="Franchise & Distributorship">Franchise & Distributorship</option>
-                      <option value="Quality Feedback">Quality Feedback</option>
+                      <option value="Cow & Buffalo Ghee Enquiry">Cow &amp; Buffalo Ghee Enquiry (Retail / 5L / 15kg Tin)</option>
+                      <option value="Milk Subscription">Milk, Curd &amp; Malai Paneer Enquiry</option>
+                      <option value="Bulk & Wholesale Orders">Bulk, Wedding &amp; Caterer Orders</option>
+                      <option value="Retail Store Inquiry">Distributor &amp; Retail Parlour Enquiry</option>
+                      <option value="Corporate & Festival Gifting">Corporate &amp; Festival Gifting</option>
+                      <option value="Quality Feedback">Quality &amp; Batch Feedback</option>
                       <option value="Careers">Careers</option>
                       <option value="Other">Other</option>
                     </select>
@@ -818,15 +832,15 @@ const ContactUs: React.FC = () => {
         variants={fadeInUp}
         className="w-full h-96 bg-slate-100"
       >
-        {/* Replace the src below with an embed URL for Vyshnavi Dairy's actual farm/store location */}
+        {/* Khammam plant location — Sy. 254/A, Gundrathimadugu, Konijerla, Wyra */}
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3213.7516666666665!2d-86.8633333!3d35.9250000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDU1JzMwLjAiTiA4NsKwNTEnNDguMCJX!5e0!3m2!1sen!2sus!4v1699876543210!5m2!1sen!2sus"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3822.4!2d80.3647!3d17.0124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a334b7c3b3b3b3b%3A0x0!2sGundrathimadugu%2C%20Konijerla%2C%20Khammam%2C%20Telangana%20507165!5e0!3m2!1sen!2sin!4v1699876543210!5m2!1sen!2sin"
           width="100%"
           height="100%"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
-          title="Vyshnavi Dairy — Farm & Store Location"
+          title="Sri Vyshnavi Foods — Corporate Office & Plant, Wyra, Khammam, Telangana"
         ></iframe>
       </motion.div>
 

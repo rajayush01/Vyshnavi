@@ -27,7 +27,7 @@ const SLIDES: Slide[] = [
   { id: "milk", src: img3, alt: "Tested milk packets", blob: "#F6EFD8" },
 ];
 
-const MARQUEE_ITEMS = ["🥛 25+ Years of Family Trust", "Every Batch Lab-Tested", "Zero Palm Oil", "Zero Vegetable Oil", "Zero Chemicals", "Honest Quality at Everyday Family Prices"];
+const MARQUEE_ITEMS = ["🥛 25+ Years of Family Trust", "ISO 22000:2018 Certified", "Every Batch Lab-Tested", "Zero Palm or Vegetable Oil", "Zero Adulteration", "Honest Quality at Everyday Family Prices"];
 
 const SLIDE_INTERVAL = 3800;
 
@@ -143,18 +143,17 @@ export default function HeroSection() {
         {/* ---------- RIGHT: static content ---------- */}
         <div className="flex flex-col items-center justify-center px-6 py-14 text-center md:px-12">
           <h1 className="font-display text-3xl leading-tight tracking-[0.08em] text-neutral-900 sm:text-4xl">
-            Milk that's tested for safety – everyday
+            Pure, Lab-Tested Dairy — Every Day, At Honest Family Prices
           </h1>
           <p className="mt-5 max-w-md text-[15px] leading-7 tracking-wide text-neutral-600">
-            Tested daily for antibiotics, hormones, and additives – it takes more tests than any college kid! Only milk
-            that aces every test is delivered to your doorstep.
+            Every batch is screened in our ISO 22000:2018 certified plant for adulterants, urea, detergent, and vegetable oil. Zero palm oil, zero preservatives, and zero luxury markups — just safe, honest dairy for every kitchen.
           </p>
 
           <a
-            href="#order"
+            href="/products"
             className="group mt-10 inline-flex items-center gap-4 rounded-2xl border-2 border-neutral-900 bg-white px-9 py-5 text-xl font-semibold text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
           >
-            Get your packet of Health
+            Shop Our Products
             <svg className="h-6 w-6 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 3v13M6 11l6 6 6-6M5 21h14" />
             </svg>
