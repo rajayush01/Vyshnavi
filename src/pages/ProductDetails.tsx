@@ -889,16 +889,57 @@ const ProductDetails: React.FC = () => {
                 <h2 className="text-xl sm:text-2xl font-black mb-4 tracking-tight text-gray-900">
                   Ingredients
                 </h2>
-                <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4 break-words">
-                  100% pure, farm-sourced {product.name}. No additives,
-                  preservatives, or artificial colors — made the traditional
-                  way.
-                </p>
-                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1.5">
-                  <li>Fresh cow/buffalo milk (as applicable)</li>
-                  <li>No hydrogenated fats or vanaspati</li>
-                  <li>No added preservatives</li>
-                </ul>
+                {product.ingredients ? (
+                  <>
+                    <ul className="space-y-2 mb-5">
+                      {product.ingredients.main.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                          <span
+                            className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: accent }}
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    {product.ingredients.freeFrom && product.ingredients.freeFrom.length > 0 && (
+                      <div
+                        className="rounded-xl p-4 border"
+                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                      >
+                        <p
+                          className="text-[11px] font-bold uppercase tracking-widest mb-2"
+                          style={{ color: accent }}
+                        >
+                          Free From
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {product.ingredients.freeFrom.map((item, i) => (
+                            <span
+                              key={i}
+                              className="text-xs font-semibold px-3 py-1 rounded-full border"
+                              style={{
+                                backgroundColor: `${accent}0d`,
+                                borderColor: `${accent}33`,
+                                color: accent,
+                              }}
+                            >
+                              ✓ {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Ingredient details are printed on the pack. Contact us at{" "}
+                    <a href="mailto:hello@vyshnavi.in" className="text-blue-600 underline">
+                      hello@vyshnavi.in
+                    </a>{" "}
+                    for full ingredient information.
+                  </p>
+                )}
               </div>
             )}
 
@@ -907,37 +948,62 @@ const ProductDetails: React.FC = () => {
                 <h2 className="text-xl sm:text-2xl font-black mb-4 tracking-tight text-gray-900">
                   Nutrition Info
                 </h2>
-                <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-5">
-                  Approximate values per 100g serving. Actual values may vary
-                  slightly by batch.
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {[
-                    { label: "Energy", value: "898 kcal" },
-                    { label: "Total Fat", value: "99.8 g" },
-                    { label: "Saturated Fat", value: "62 g" },
-                    { label: "Cholesterol", value: "256 mg" },
-                  ].map((n) => (
-                    <div
-                      key={n.label}
-                      className="p-3.5 rounded-xl border text-center min-w-0"
-                      style={{
-                        backgroundColor: `${accent}0d`,
-                        borderColor: `${accent}22`,
-                      }}
-                    >
-                      <div className="text-sm font-black text-gray-900">
-                        {n.value}
-                      </div>
+
+                {/* Confirmed number tiles — only shown when data exists */}
+                {product.nutrition && product.nutrition.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                    {product.nutrition.map((n) => (
                       <div
-                        className="text-[11px] font-semibold uppercase tracking-wide mt-1"
-                        style={{ color: accent }}
+                        key={n.label}
+                        className="p-3.5 rounded-xl border text-center min-w-0"
+                        style={{
+                          backgroundColor: `${accent}0d`,
+                          borderColor: `${accent}22`,
+                        }}
                       >
-                        {n.label}
+                        <div className="text-sm font-black text-gray-900">{n.value}</div>
+                        <div
+                          className="text-[11px] font-semibold uppercase tracking-wide mt-1"
+                          style={{ color: accent }}
+                        >
+                          {n.label}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Qualitative bullets — shown when present */}
+                {product.qualitativeNutrition && product.qualitativeNutrition.length > 0 && (
+                  <ul className="space-y-2.5">
+                    {product.qualitativeNutrition.map((line, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
+                        <span
+                          className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: accent }}
+                        />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* Fallback when neither field is populated */}
+                {(!product.nutrition || product.nutrition.length === 0) &&
+                  (!product.qualitativeNutrition || product.qualitativeNutrition.length === 0) && (
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Detailed nutrition information is printed on the pack. For
+                    batch-specific lab reports, contact us at{" "}
+                    <a href="mailto:hello@vyshnavi.in" className="text-blue-600 underline">
+                      hello@vyshnavi.in
+                    </a>
+                    .
+                  </p>
+                )}
+
+                <p className="text-xs text-gray-400 mt-5">
+                  Exact values per 100 g will be added when lab report figures are confirmed by our QA team.
+                </p>
               </div>
             )}
 
@@ -946,23 +1012,65 @@ const ProductDetails: React.FC = () => {
                 <h2 className="text-xl sm:text-2xl font-black mb-4 tracking-tight text-gray-900">
                   How to Use &amp; Store
                 </h2>
-                <ul className="list-disc list-inside text-sm text-gray-600 space-y-2 leading-relaxed">
-                  <li>
-                    Use as part of your everyday cooking, or serve as suggested
-                    on the pack.
-                  </li>
-                  <li>
-                    Store as indicated on the packaging, away from direct
-                    sunlight.
-                  </li>
-                  <li>
-                    Always use a clean, dry utensil to scoop — moisture can
-                    affect shelf life.
-                  </li>
-                  <li>
-                    Check the pack for any product-specific storage notes.
-                  </li>
-                </ul>
+                {product.storage ? (
+                  <div className="space-y-4">
+                    {product.storage.temp && (
+                      <div
+                        className="flex items-start gap-3 p-4 rounded-xl border"
+                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                      >
+                        <span className="text-lg flex-shrink-0">🌡️</span>
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-widest mb-0.5" style={{ color: accent }}>
+                            Storage Temperature
+                          </p>
+                          <p className="text-sm text-gray-700">{product.storage.temp}</p>
+                        </div>
+                      </div>
+                    )}
+                    {product.storage.shelfLife && (
+                      <div
+                        className="flex items-start gap-3 p-4 rounded-xl border"
+                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                      >
+                        <span className="text-lg flex-shrink-0">📅</span>
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-widest mb-0.5" style={{ color: accent }}>
+                            Shelf Life
+                          </p>
+                          <p className="text-sm text-gray-700">{product.storage.shelfLife}</p>
+                        </div>
+                      </div>
+                    )}
+                    {product.storage.serving && (
+                      <div
+                        className="flex items-start gap-3 p-4 rounded-xl border"
+                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                      >
+                        <span className="text-lg flex-shrink-0">🍽️</span>
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-widest mb-0.5" style={{ color: accent }}>
+                            Serving Suggestion
+                          </p>
+                          <p className="text-sm text-gray-700">{product.storage.serving}</p>
+                        </div>
+                      </div>
+                    )}
+                    {product.storage.note && (
+                      <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 border border-amber-100">
+                        <span className="text-lg flex-shrink-0">💡</span>
+                        <p className="text-sm text-amber-800">{product.storage.note}</p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <ul className="list-disc list-inside text-sm text-gray-600 space-y-2 leading-relaxed">
+                    <li>Use as part of your everyday cooking, or serve as suggested on the pack.</li>
+                    <li>Store as indicated on the packaging, away from direct sunlight.</li>
+                    <li>Always use a clean, dry utensil — moisture can affect shelf life.</li>
+                    <li>Check the pack for product-specific storage notes.</li>
+                  </ul>
+                )}
               </div>
             )}
           </div>
