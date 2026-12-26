@@ -185,6 +185,64 @@ const SAMPLE_VIDEOS = Array.from({ length: 11 }, (_, index) => {
   };
 });
 
+
+
+function VideoWithLoader({
+  src,
+  muted,
+}: {
+  src: string;
+  muted: boolean;
+}) {
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <div className="relative w-full h-full bg-gray-950">
+      {/* LOADER */}
+      {isLoading && !hasError && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gray-950">
+          <div className="w-10 h-10 border-4 border-white/20 border-t-blue-500 rounded-full animate-spin" />
+
+          <span className="text-white/70 text-xs font-medium">
+            Loading video...
+          </span>
+        </div>
+      )}
+
+      {/* ERROR MESSAGE */}
+      {hasError && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gray-950 px-4 text-center">
+          <Play size={28} className="text-white/50" />
+          <p className="text-white/70 text-xs">
+            Unable to load this video
+          </p>
+        </div>
+      )}
+
+      <video
+        src={src}
+        className={`w-full h-full object-cover transition-opacity duration-300 ${
+          isLoading || hasError ? "opacity-0" : "opacity-100"
+        }`}
+        loop
+        muted={muted}
+        playsInline
+        autoPlay
+        preload="metadata"
+        onLoadedData={() => {
+          setIsLoading(false);
+          setHasError(false);
+        }}
+        onError={() => {
+          setIsLoading(false);
+          setHasError(true);
+        }}
+      />
+    </div>
+  );
+}
+
 export default function InstaReelsGrid() {
   const [muted, setMuted] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
@@ -344,16 +402,10 @@ export default function InstaReelsGrid() {
 
                   {/* VIDEO */}
                   <div className="relative aspect-[9/16] bg-gray-950 overflow-hidden">
-
-                    <video
-                      src={video.url}
-                      className="w-full h-full object-cover"
-                      loop
-                      muted={muted}
-                      playsInline
-                      autoPlay
-                      preload="metadata"
-                    />
+<VideoWithLoader
+  src={video.url}
+  muted={muted}
+/>
 
                     {/* TOP GRADIENT */}
                     <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
