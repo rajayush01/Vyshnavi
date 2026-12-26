@@ -72,6 +72,55 @@ function getGallery(item: ProductItem, variant?: ProductVariant): string[] {
   return all.slice(0, 4);
 }
 
+// Reusable image component with loading indicator
+interface ImageWithLoaderProps {
+  src: string;
+  alt: string;
+  className?: string;
+  draggable?: boolean;
+}
+
+const ImageWithLoader: React.FC<ImageWithLoaderProps> = ({
+  src,
+  alt,
+  className = "",
+  draggable = false,
+}) => {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    setError(false);
+  }, [src]);
+
+  return (
+    <span className="gh-image-wrap">
+      {loading && !error && (
+        <span className="gh-image-loader">
+          <span className="gh-spinner" />
+        </span>
+      )}
+
+      {error ? (
+        <span className="gh-image-error">Image unavailable</span>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          className={className}
+          draggable={draggable}
+          onLoad={() => setLoading(false)}
+          onError={() => {
+            setLoading(false);
+            setError(true);
+          }}
+        />
+      )}
+    </span>
+  );
+};
+
 const HorizontalProductScroll: React.FC<HorizontalProductScrollProps> = ({
   heading,
 }) => {
@@ -282,6 +331,7 @@ useEffect(() => {
         .gh-thumb:hover { opacity: 1; }
         .gh-thumb[aria-current="true"] { opacity: 1; border-color: var(--gh-ink); }
         .gh-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
 
         .gh-arch {
           position: relative; flex: 1; max-width: 480px; margin: 0 auto; width: 100%;
@@ -334,6 +384,50 @@ useEffect(() => {
         .gh-add:disabled { opacity: .5; cursor: not-allowed; }
         .gh-more { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; background: none; border: 0; padding: 0; color: var(--gh-blue); font-weight: 600; font-size: .92rem; cursor: pointer; }
         .gh-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+        /* Image loading indicator */
+.gh-image-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.gh-image-loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.65);
+  z-index: 2;
+}
+
+.gh-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(30, 95, 168, 0.15);
+  border-top-color: #1E5FA8;
+  border-radius: 50%;
+  animation: gh-spin 0.7s linear infinite;
+}
+
+@keyframes gh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gh-image-error {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  color: var(--gh-ink-soft);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
 
         /* ── Lightbox ── */
         .gh-lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,20,34,.92); display: grid; place-items: center; padding: 1rem; animation: gh-fade .25s ease-out; }
@@ -426,7 +520,12 @@ useEffect(() => {
                     aria-label={`View photo ${gi + 1} of ${item.name}`}
                     onClick={() => setActivePhoto(gi)}
                   >
-                    <img src={src} alt="" draggable={false} />
+                    {/* <img src={src} alt="" draggable={false} /> */}
+                    <ImageWithLoader
+  src={src}
+  alt={`${item.name} thumbnail`}
+  draggable={false}
+/>
                   </button>
                 ))}
               </div>
@@ -440,7 +539,14 @@ useEffect(() => {
                   onClick={() => setIsLightboxOpen(true)}
                   aria-label={`View ${item.name} full screen`}
                 >
-                  <img key={img} src={img} alt={item.name} draggable={false} />
+                  {/* <img key={img} src={img} alt={item.name} draggable={false} /> */}
+
+                    <ImageWithLoader
+  key={img}
+  src={img}
+  alt={item.name}
+  draggable={false}
+/>
                   <span className="gh-zoom" aria-hidden="true">
                     <Expand size={14} />
                   </span>
@@ -562,11 +668,17 @@ useEffect(() => {
       {isLightboxOpen && gallery.length > 0 && (
         <div className="gh-lb" role="dialog" aria-modal="true" aria-label={item.name} onClick={() => setIsLightboxOpen(false)}>
           <div className="gh-lb-inner" onClick={(e) => e.stopPropagation()}>
-            <img
+            {/* <img
               key={activePhoto}
               src={gallery[Math.min(activePhoto, gallery.length - 1)]}
               alt={item.name}
-            />
+            /> */}
+
+             <ImageWithLoader
+  key={gallery[Math.min(activePhoto, gallery.length - 1)]}
+  src={gallery[Math.min(activePhoto, gallery.length - 1)]}
+  alt={item.name}
+/>
             <button
               className="gh-lb-btn"
               style={{ top: -4, right: -4 }}
