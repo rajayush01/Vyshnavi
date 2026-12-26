@@ -55,6 +55,49 @@ interface CategoryCardProps {
   navigate: NavigateFunction;
 }
 
+interface RotatingCardImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+const RotatingCardImage: React.FC<RotatingCardImageProps> = ({
+  src,
+  alt,
+  className = "",
+}) => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <div className="relative h-40 sm:h-44 w-full flex items-center justify-center">
+      {isLoading && !hasError && (
+        <div className="absolute inset-0 flex items-center justify-center z-10">
+          <div className="w-8 h-8 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
+        </div>
+      )}
+
+      {hasError ? (
+        <span className="text-xs text-gray-400">
+          Image unavailable
+        </span>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          className={className}
+          onLoad={() => setIsLoading(false)}
+          onError={() => {
+            setIsLoading(false);
+            setHasError(true);
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+
 const CategoryCard: React.FC<CategoryCardProps> = ({ category, navigate }) => {
   const sc = category.showcase;
 
@@ -210,7 +253,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, navigate }) => {
           className="absolute w-2/3 h-2/3 rounded-full blur-3xl transition-all duration-1000"
           
         />
-        {activeImage ? (
+        /* {activeImage ? (
           <img
             key={activeImage}
             src={activeImage}
@@ -226,7 +269,26 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, navigate }) => {
               {title}
             </span>
           </div>
-        )}
+        )} */
+
+             {activeImage ? (
+  <RotatingCardImage
+    key={activeImage}
+    src={activeImage}
+    alt={`${title} ${imgIndex + 1}`}
+    className="relative h-40 sm:h-44 object-contain transition-transform duration-500 group-hover:scale-105 animate-fade-in"
+  />
+) : (
+  <div
+    className="relative w-36 h-36 rounded-2xl flex items-center justify-center opacity-70"
+    style={{ background: FALLBACK_GRADIENT[category.key] ?? "#e5e7eb" }}
+  >
+    <span className="text-xs text-gray-500 font-semibold text-center px-3">
+      {title}
+    </span>
+  </div>
+)}
+
 
         {/* Badge (from data) */}
         <span className="absolute top-4 left-4 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-sm text-gray-700 shadow-sm">
