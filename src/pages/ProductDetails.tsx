@@ -712,7 +712,7 @@ const ProductDetails: React.FC = () => {
                   />
                 </button>
               </div>
-              <div className="flex flex-row gap-3 w-full">
+              <div className="flex flex-row gap-3 w-full max-w-screen">
                 <button
                   onClick={() => addToCart(product, selectedVariant, quantity)}
                   disabled={!selectedVariant}
