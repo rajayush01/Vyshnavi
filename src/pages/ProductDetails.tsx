@@ -441,9 +441,9 @@ const ProductDetails: React.FC = () => {
           </div> */}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Left Column - Sticky Product Images */}
-          <div className="lg:sticky lg:top-8 h-fit space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+  {/* Left Column - Sticky Product Images */}
+  <div className="min-w-0 lg:sticky lg:top-8 h-fit space-y-4">
             <div
               className="relative rounded-[28px] overflow-hidden aspect-square flex items-center justify-center border shadow-[0_30px_70px_-30px_rgba(15,23,42,0.25)]"
               style={{
@@ -534,12 +534,12 @@ const ProductDetails: React.FC = () => {
                 hidden for single-image products, with no category
                 special-casing required. */}
             {images.length > 1 && (
-              <div className="flex gap-2.5 overflow-x-auto px-1 pb-2">
+              <div className="flex w-full max-w-full gap-2.5 overflow-x-auto px-1 pb-2">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setSelectedImage(idx)}
-                    className={`min-w-16 h-16 sm:min-w-20 sm:h-20 rounded-xl border-2 flex-shrink-0 overflow-hidden transition-all duration-200`}
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 flex-shrink-0 overflow-hidden transition-all duration-200"
                     style={{
                       backgroundColor: `${accent}0d`,
                       borderColor:
@@ -553,7 +553,7 @@ const ProductDetails: React.FC = () => {
                     <img
                       src={img}
                       alt={`View ${idx + 1}`}
-                      className="h-full object-cover"
+                      className="w-full h-full object-cover"
                     />
                   </button>
                 ))}
