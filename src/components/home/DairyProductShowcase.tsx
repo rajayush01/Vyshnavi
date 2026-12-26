@@ -253,23 +253,6 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, navigate }) => {
           className="absolute w-2/3 h-2/3 rounded-full blur-3xl transition-all duration-1000"
           
         />
-        /* {activeImage ? (
-          <img
-            key={activeImage}
-            src={activeImage}
-            alt={`${title} ${imgIndex + 1}`}
-            className="relative h-40 sm:h-44 object-contain  transition-transform duration-500 group-hover:scale-105 animate-fade-in"
-          />
-        ) : (
-          <div
-            className="relative w-36 h-36 rounded-2xl flex items-center justify-center opacity-70"
-            style={{ background: FALLBACK_GRADIENT[category.key] ?? "#e5e7eb" }}
-          >
-            <span className="text-xs text-gray-500 font-semibold text-center px-3">
-              {title}
-            </span>
-          </div>
-        )} */
 
              {activeImage ? (
   <RotatingCardImage
