@@ -682,9 +682,10 @@ const ProductDetails: React.FC = () => {
 
             {/* Quantity Selector and Action Buttons — stacked on mobile,
                 quantity + both CTAs side-by-side from sm: up */}
-            <div className="flex flex-row sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            {/* Quantity + CTAs: wraps onto two rows whenever space is tight */}
+            <div className="flex flex-wrap items-center gap-3">
               <div
-                className="flex items-center justify-center sm:justify-start rounded-2xl border self-start sm:self-auto"
+                className="flex w-full sm:w-auto items-center justify-between rounded-2xl border"
                 style={{
                   backgroundColor: `${accent}0d`,
                   borderColor: `${accent}22`,
@@ -693,18 +694,20 @@ const ProductDetails: React.FC = () => {
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   className="p-3 rounded-l-2xl transition-colors hover:opacity-80"
+                  aria-label="Decrease quantity"
                 >
                   <Minus
                     className="w-4 h-4 sm:w-5 sm:h-5"
                     style={{ color: accent }}
                   />
                 </button>
-                <span className="px-5 sm:px-6 font-bold text-sm sm:text-base text-gray-900">
+                <span className="px-5 font-bold text-sm sm:text-base text-gray-900">
                   {quantity}
                 </span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
                   className="p-3 rounded-r-2xl transition-colors hover:opacity-80"
+                  aria-label="Increase quantity"
                 >
                   <Plus
                     className="w-4 h-4 sm:w-5 sm:h-5"
@@ -712,11 +715,12 @@ const ProductDetails: React.FC = () => {
                   />
                 </button>
               </div>
-              <div className="flex flex-row gap-3 w-full max-w-screen">
+
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 flex-1 min-w-full sm:min-w-[300px]">
                 <button
                   onClick={() => addToCart(product, selectedVariant, quantity)}
                   disabled={!selectedVariant}
-                  className="flex-1 flex items-center justify-center gap-2 text-white py-3.5 px-3 sm:px-6 rounded-full text-xs sm:text-base font-bold shadow-[0_15px_35px_-12px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap"
+                  className="min-w-0 flex items-center justify-center gap-1.5 text-white py-3.5 px-2 sm:px-4 rounded-full text-xs sm:text-sm font-bold shadow-[0_15px_35px_-12px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none"
                   style={{
                     background: `linear-gradient(90deg, ${accent}, ${accent}dd)`,
                   }}
@@ -727,7 +731,7 @@ const ProductDetails: React.FC = () => {
                 <button
                   onClick={() => addToCart(product, selectedVariant, quantity)}
                   disabled={!selectedVariant}
-                  className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-3.5 px-3 sm:px-6 rounded-full text-xs sm:text-base font-bold shadow-[0_15px_35px_-12px_rgba(37,99,235,0.5)] hover:shadow-[0_20px_45px_-10px_rgba(37,99,235,0.65)] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap"
+                  className="min-w-0 flex items-center justify-center gap-1.5 bg-blue-600 text-white py-3.5 px-2 sm:px-4 rounded-full text-xs sm:text-sm font-bold shadow-[0_15px_35px_-12px_rgba(37,99,235,0.5)] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none"
                 >
                   <Zap className="w-4 h-4 flex-shrink-0" />
                   <span className="truncate">Buy Now</span>
@@ -893,7 +897,10 @@ const ProductDetails: React.FC = () => {
                   <>
                     <ul className="space-y-2 mb-5">
                       {product.ingredients.main.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 text-sm text-gray-700"
+                        >
                           <span
                             className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
                             style={{ backgroundColor: accent }}
@@ -902,39 +909,46 @@ const ProductDetails: React.FC = () => {
                         </li>
                       ))}
                     </ul>
-                    {product.ingredients.freeFrom && product.ingredients.freeFrom.length > 0 && (
-                      <div
-                        className="rounded-xl p-4 border"
-                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
-                      >
-                        <p
-                          className="text-[11px] font-bold uppercase tracking-widest mb-2"
-                          style={{ color: accent }}
+                    {product.ingredients.freeFrom &&
+                      product.ingredients.freeFrom.length > 0 && (
+                        <div
+                          className="rounded-xl p-4 border"
+                          style={{
+                            backgroundColor: `${accent}08`,
+                            borderColor: `${accent}22`,
+                          }}
                         >
-                          Free From
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {product.ingredients.freeFrom.map((item, i) => (
-                            <span
-                              key={i}
-                              className="text-xs font-semibold px-3 py-1 rounded-full border"
-                              style={{
-                                backgroundColor: `${accent}0d`,
-                                borderColor: `${accent}33`,
-                                color: accent,
-                              }}
-                            >
-                              ✓ {item}
-                            </span>
-                          ))}
+                          <p
+                            className="text-[11px] font-bold uppercase tracking-widest mb-2"
+                            style={{ color: accent }}
+                          >
+                            Free From
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {product.ingredients.freeFrom.map((item, i) => (
+                              <span
+                                key={i}
+                                className="text-xs font-semibold px-3 py-1 rounded-full border"
+                                style={{
+                                  backgroundColor: `${accent}0d`,
+                                  borderColor: `${accent}33`,
+                                  color: accent,
+                                }}
+                              >
+                                ✓ {item}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
                   </>
                 ) : (
                   <p className="text-gray-500 text-sm leading-relaxed">
                     Ingredient details are printed on the pack. Contact us at{" "}
-                    <a href="mailto:hello@vyshnavi.in" className="text-blue-600 underline">
+                    <a
+                      href="mailto:hello@vyshnavi.in"
+                      className="text-blue-600 underline"
+                    >
                       hello@vyshnavi.in
                     </a>{" "}
                     for full ingredient information.
@@ -961,7 +975,9 @@ const ProductDetails: React.FC = () => {
                           borderColor: `${accent}22`,
                         }}
                       >
-                        <div className="text-sm font-black text-gray-900">{n.value}</div>
+                        <div className="text-sm font-black text-gray-900">
+                          {n.value}
+                        </div>
                         <div
                           className="text-[11px] font-semibold uppercase tracking-wide mt-1"
                           style={{ color: accent }}
@@ -974,35 +990,44 @@ const ProductDetails: React.FC = () => {
                 )}
 
                 {/* Qualitative bullets — shown when present */}
-                {product.qualitativeNutrition && product.qualitativeNutrition.length > 0 && (
-                  <ul className="space-y-2.5">
-                    {product.qualitativeNutrition.map((line, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                        <span
-                          className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                          style={{ backgroundColor: accent }}
-                        />
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {product.qualitativeNutrition &&
+                  product.qualitativeNutrition.length > 0 && (
+                    <ul className="space-y-2.5">
+                      {product.qualitativeNutrition.map((line, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-sm text-gray-700"
+                        >
+                          <span
+                            className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: accent }}
+                          />
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                 {/* Fallback when neither field is populated */}
                 {(!product.nutrition || product.nutrition.length === 0) &&
-                  (!product.qualitativeNutrition || product.qualitativeNutrition.length === 0) && (
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    Detailed nutrition information is printed on the pack. For
-                    batch-specific lab reports, contact us at{" "}
-                    <a href="mailto:hello@vyshnavi.in" className="text-blue-600 underline">
-                      hello@vyshnavi.in
-                    </a>
-                    .
-                  </p>
-                )}
+                  (!product.qualitativeNutrition ||
+                    product.qualitativeNutrition.length === 0) && (
+                    <p className="text-gray-500 text-sm leading-relaxed">
+                      Detailed nutrition information is printed on the pack. For
+                      batch-specific lab reports, contact us at{" "}
+                      <a
+                        href="mailto:hello@vyshnavi.in"
+                        className="text-blue-600 underline"
+                      >
+                        hello@vyshnavi.in
+                      </a>
+                      .
+                    </p>
+                  )}
 
                 <p className="text-xs text-gray-400 mt-5">
-                  Exact values per 100 g will be added when lab report figures are confirmed by our QA team.
+                  Exact values per 100 g will be added when lab report figures
+                  are confirmed by our QA team.
                 </p>
               </div>
             )}
@@ -1017,57 +1042,92 @@ const ProductDetails: React.FC = () => {
                     {product.storage.temp && (
                       <div
                         className="flex items-start gap-3 p-4 rounded-xl border"
-                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                        style={{
+                          backgroundColor: `${accent}08`,
+                          borderColor: `${accent}22`,
+                        }}
                       >
                         <span className="text-lg flex-shrink-0">🌡️</span>
                         <div>
-                          <p className="text-[11px] font-bold uppercase tracking-widest mb-0.5" style={{ color: accent }}>
+                          <p
+                            className="text-[11px] font-bold uppercase tracking-widest mb-0.5"
+                            style={{ color: accent }}
+                          >
                             Storage Temperature
                           </p>
-                          <p className="text-sm text-gray-700">{product.storage.temp}</p>
+                          <p className="text-sm text-gray-700">
+                            {product.storage.temp}
+                          </p>
                         </div>
                       </div>
                     )}
                     {product.storage.shelfLife && (
                       <div
                         className="flex items-start gap-3 p-4 rounded-xl border"
-                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                        style={{
+                          backgroundColor: `${accent}08`,
+                          borderColor: `${accent}22`,
+                        }}
                       >
                         <span className="text-lg flex-shrink-0">📅</span>
                         <div>
-                          <p className="text-[11px] font-bold uppercase tracking-widest mb-0.5" style={{ color: accent }}>
+                          <p
+                            className="text-[11px] font-bold uppercase tracking-widest mb-0.5"
+                            style={{ color: accent }}
+                          >
                             Shelf Life
                           </p>
-                          <p className="text-sm text-gray-700">{product.storage.shelfLife}</p>
+                          <p className="text-sm text-gray-700">
+                            {product.storage.shelfLife}
+                          </p>
                         </div>
                       </div>
                     )}
                     {product.storage.serving && (
                       <div
                         className="flex items-start gap-3 p-4 rounded-xl border"
-                        style={{ backgroundColor: `${accent}08`, borderColor: `${accent}22` }}
+                        style={{
+                          backgroundColor: `${accent}08`,
+                          borderColor: `${accent}22`,
+                        }}
                       >
                         <span className="text-lg flex-shrink-0">🍽️</span>
                         <div>
-                          <p className="text-[11px] font-bold uppercase tracking-widest mb-0.5" style={{ color: accent }}>
+                          <p
+                            className="text-[11px] font-bold uppercase tracking-widest mb-0.5"
+                            style={{ color: accent }}
+                          >
                             Serving Suggestion
                           </p>
-                          <p className="text-sm text-gray-700">{product.storage.serving}</p>
+                          <p className="text-sm text-gray-700">
+                            {product.storage.serving}
+                          </p>
                         </div>
                       </div>
                     )}
                     {product.storage.note && (
                       <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 border border-amber-100">
                         <span className="text-lg flex-shrink-0">💡</span>
-                        <p className="text-sm text-amber-800">{product.storage.note}</p>
+                        <p className="text-sm text-amber-800">
+                          {product.storage.note}
+                        </p>
                       </div>
                     )}
                   </div>
                 ) : (
                   <ul className="list-disc list-inside text-sm text-gray-600 space-y-2 leading-relaxed">
-                    <li>Use as part of your everyday cooking, or serve as suggested on the pack.</li>
-                    <li>Store as indicated on the packaging, away from direct sunlight.</li>
-                    <li>Always use a clean, dry utensil — moisture can affect shelf life.</li>
+                    <li>
+                      Use as part of your everyday cooking, or serve as
+                      suggested on the pack.
+                    </li>
+                    <li>
+                      Store as indicated on the packaging, away from direct
+                      sunlight.
+                    </li>
+                    <li>
+                      Always use a clean, dry utensil — moisture can affect
+                      shelf life.
+                    </li>
                     <li>Check the pack for product-specific storage notes.</li>
                   </ul>
                 )}
