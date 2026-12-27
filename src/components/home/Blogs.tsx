@@ -167,6 +167,7 @@
 
 
 
+import ProductImage from "@/components/ui/ProductImage";
 import React from 'react';
 import { Calendar, Clock, ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -239,7 +240,7 @@ const Blogs: React.FC = () => {
           {/* Featured post */}
           <article className="lg:col-span-3 group relative rounded-[28px] overflow-hidden shadow-[0_30px_70px_-30px_rgba(15,23,42,0.35)] cursor-pointer">
             <div className="relative h-[320px] sm:h-[440px]">
-              <img
+              <ProductImage
                 src={featured.image}
                 alt={featured.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -274,7 +275,7 @@ const Blogs: React.FC = () => {
                 className="group flex gap-4 bg-white rounded-2xl p-3 pr-5 border border-gray-100 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_40px_-20px_rgba(37,99,235,0.3)] hover:-translate-y-1 transition-all duration-500 cursor-pointer"
               >
                 <div className="w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden">
-                  <img
+                  <ProductImage
                     src={post.image}
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"

@@ -47,6 +47,7 @@
  *  Desktop (lg:) appearance is unchanged.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import {
@@ -256,10 +257,15 @@ const ProductDetails: React.FC = () => {
       "[data-active='true']",
     ) as HTMLElement | null;
 
-    activeTab?.scrollIntoView({
+    if (!activeTab) return;
+
+    // Scroll the tab strip sideways only; scrollIntoView also moved the page
+    container.scrollTo({
+      left:
+        activeTab.offsetLeft -
+        container.offsetLeft -
+        (container.clientWidth - activeTab.clientWidth) / 2,
       behavior: "smooth",
-      inline: "center",
-      block: "nearest",
     });
   }, [activeDescTab]);
 
@@ -462,7 +468,7 @@ const ProductDetails: React.FC = () => {
                   className="group relative w-full h-full cursor-zoom-in"
                   aria-label="View full-screen image"
                 >
-                  <img
+                  <ProductImage
                     src={images[Math.min(selectedImage, images.length - 1)]}
                     alt={product.name}
                     className="relative object-contain w-full h-full p-8 sm:p-10 lg:p-12 drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
@@ -550,7 +556,7 @@ const ProductDetails: React.FC = () => {
                           : "none",
                     }}
                   >
-                    <img
+                    <ProductImage
                       src={img}
                       alt={`View ${idx + 1}`}
                       className="w-full h-full object-cover"
@@ -755,7 +761,7 @@ const ProductDetails: React.FC = () => {
                     </span>
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       {crossSell.image ? (
-                        <img
+                        <ProductImage
                           src={crossSell.image}
                           alt={crossSell.name}
                           className="w-11 h-11 rounded-xl object-cover flex-shrink-0 bg-white border"
@@ -1150,7 +1156,7 @@ const ProductDetails: React.FC = () => {
             className="relative w-full h-full max-w-5xl max-h-[85vh] flex items-center justify-center animate-[lightboxZoomIn_0.3s_cubic-bezier(0.25,0.46,0.45,0.94)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <ProductImage
               key={lightboxIndex}
               src={
                 lightboxImages[

@@ -5,6 +5,7 @@
  * Used on the Homepage (between HappyFolks and BulkOrderBanner).
  */
 
+import { Link } from "react-router-dom";
 import { CheckCircle2, XCircle, AlertCircle } from "lucide-react";
 
 interface Row {
@@ -165,13 +166,13 @@ export default function DemocratisePurity() {
         {/* Bottom CTA line */}
         <p className="text-center text-slate-500 text-sm mt-10">
           ISO 22000:2018 Certified •{" "}
-          <a href="/products" className="text-blue-600 font-semibold hover:underline">
+          <Link to="/products" className="text-blue-600 font-semibold hover:underline">
             See all our products
-          </a>{" "}
+          </Link>{" "}
           or{" "}
-          <a href="/contact-us" className="text-blue-600 font-semibold hover:underline">
+          <Link to="/contact-us" className="text-blue-600 font-semibold hover:underline">
             enquire about bulk orders
-          </a>
+          </Link>
         </p>
       </div>
     </section>

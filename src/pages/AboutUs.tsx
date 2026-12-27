@@ -478,6 +478,8 @@
 
 
 
+import ProductImage from "@/components/ui/ProductImage";
+import { Link } from "react-router-dom";
 import React from "react";
 import {
   ArrowRight,
@@ -573,7 +575,7 @@ const AboutUs: React.FC = () => {
 
             <div className="relative">
               <div className="relative overflow-hidden rounded-2xl md:rounded-[24px] border border-blue-100 shadow-xl">
-                <img
+                <ProductImage
                   src={MEDIA.images[0]}
                   alt="Vyshnavi Dairy"
                   className="w-full aspect-square md:aspect-square object-cover object-center transition-transform duration-1000 md:hover:scale-105"
@@ -621,7 +623,7 @@ const AboutUs: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
               <div className="rounded-2xl overflow-hidden shadow-xl border border-blue-100">
-                <img
+                <ProductImage
                   src={MEDIA.images[1]}
                   alt="Our dairy story"
                   className="w-full h-auto aspect-[4/3] md:aspect-auto md:h-[600px] object-cover object-center"
@@ -663,13 +665,13 @@ const AboutUs: React.FC = () => {
                 products and traditional sweets at honest everyday prices.
               </p>
 
-              <a
-                href="/products"
+              <Link
+                to="/products"
                 className="inline-flex items-center gap-3 border-b border-blue-600 pb-2 text-blue-700 font-semibold hover:gap-5 transition-all"
               >
                 Explore our products
                 <ArrowUpRight size={18} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -767,7 +769,7 @@ const AboutUs: React.FC = () => {
 
             <div className="lg:col-span-7">
               <div className="rounded-2xl overflow-hidden border border-blue-100 shadow-xl">
-                <img
+                <ProductImage
                   src={MEDIA.images[2]}
                   alt="Sri Vyshnavi Foods dairy operations"
                   className="w-full h-auto aspect-[4/3] md:aspect-auto md:h-[550px] object-cover object-center"
@@ -861,21 +863,21 @@ const AboutUs: React.FC = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
-            <a
-              href="/products"
+            <Link
+              to="/products"
               className="inline-flex justify-center items-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/20"
             >
               Explore products
               <ArrowRight size={18} />
-            </a>
+            </Link>
 
-            <a
-              href="/contact-us"
+            <Link
+              to="/contact-us"
               className="inline-flex justify-center items-center gap-3 border border-blue-600 text-blue-700 px-8 py-4 rounded-full hover:bg-blue-600 hover:text-white transition-all"
             >
               Get in touch
               <ArrowUpRight size={18} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

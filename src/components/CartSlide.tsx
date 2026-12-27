@@ -19,6 +19,7 @@
  * cart context.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, { useMemo, useState } from "react";
 import {
   X,
@@ -245,7 +246,7 @@ const CartSlide: React.FC<CartSlideProps> = ({
                   <div key={item.id} className="flex items-start gap-3 p-4">
                     {/* Product Image */}
                     <div className="w-16 h-16 rounded-lg border border-gray-200 bg-gray-50 flex-shrink-0 overflow-hidden flex items-center justify-center">
-                      <img
+                      <ProductImage
                         src={item.image}
                         alt={item.name}
                         className="w-full h-full object-contain"
@@ -545,7 +546,7 @@ const CartSlide: React.FC<CartSlideProps> = ({
                         className="flex-shrink-0 w-32 bg-white rounded-xl border border-gray-100 p-3"
                       >
                         {img && (
-                          <img
+                          <ProductImage
                             src={img}
                             alt={`${product.name} — ${variant.size}`}
                             className="w-full h-16 object-contain mb-2"

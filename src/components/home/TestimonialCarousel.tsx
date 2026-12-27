@@ -147,6 +147,7 @@
 
 
 
+import ProductImage from "@/components/ui/ProductImage";
 import { useState,useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 
@@ -248,7 +249,7 @@ useEffect(() => {
             </p>
 
             <div className="flex flex-col items-center gap-2">
-              <img
+              <ProductImage
                 src={active.image}
                 alt={active.name}
                 className="w-16 h-16 rounded-full object-cover ring-4 ring-blue-50"
@@ -279,7 +280,7 @@ useEffect(() => {
                   index === currentIndex ? 'w-12 h-12 ring-3 ring-blue-500 ring-offset-2' : 'w-10 h-10 opacity-50 hover:opacity-80'
                 }`}
               >
-                <img src={t.image} alt={t.name} className="w-full h-full object-cover" />
+                <ProductImage src={t.image} alt={t.name} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

@@ -10,6 +10,7 @@
  * ProductDetails, so items added here show up in the same cart everywhere.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Star, ShoppingCart, Sparkles, ArrowLeft } from "lucide-react";
@@ -113,7 +114,7 @@ const CategoryStore: React.FC = () => {
               >
                 <div className="absolute w-2/3 h-2/3 rounded-full bg-white/40 blur-2xl" />
                 {imgs.primary ? (
-                  <img
+                  <ProductImage
                     src={isHovered ? imgs.hover : imgs.primary}
                     alt={product.name}
                     className="relative w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"

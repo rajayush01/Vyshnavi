@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, ShoppingCart, X, User } from "lucide-react";
 import "../../fonts.css";
 import logo from "../../assets/logo.png";
@@ -47,6 +47,7 @@ const getActiveTabFromPath = (pathname: string): string => {
 const Header: React.FC = () => {
   const { cartCount, toggleCart } = useCart();
   const location = useLocation();
+  const navigate = useNavigate();
   const isPortfolio = location.pathname.startsWith("/portfolio");
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<string>(() =>
@@ -88,7 +89,7 @@ const Header: React.FC = () => {
     if (action.type === "scroll") {
       scrollToSection(action.target);
     } else if (action.type === "navigate") {
-      window.location.href = action.target;
+      navigate(action.target);
     }
   };
 
@@ -147,7 +148,7 @@ const Header: React.FC = () => {
             {/* Logo */}
             <div className="flex items-center">
               <button
-                onClick={() => (window.location.href = "/")}
+                onClick={() => (navigate("/"))}
                 className={`text-2xl font-bold transition-colors ${
                   isPortfolio
                     ? "bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3 py-1.5"
@@ -181,7 +182,7 @@ const Header: React.FC = () => {
 
               <div className="flex items-center gap-2 pl-2">
                 <button
-                  onClick={() => (window.location.href = "/auth")}
+                  onClick={() => (navigate("/auth"))}
                   className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
                     isPortfolio
                       ? "bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-md"
@@ -210,7 +211,7 @@ const Header: React.FC = () => {
             {/* Mobile: Cart & Auth Icons + Hamburger (hamburger hidden on /portfolio — no links to show) */}
             <div className="lg:hidden flex items-center gap-2">
               <button
-                onClick={() => (window.location.href = "/auth")}
+                onClick={() => (navigate("/auth"))}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition ${
                   isPortfolio
                     ? "bg-white/10 border border-white/20 text-white backdrop-blur-md"
@@ -286,7 +287,7 @@ const Header: React.FC = () => {
 
             <div className="px-6 py-5 border-t border-slate-100">
               <button
-                onClick={() => (window.location.href = "/auth")}
+                onClick={() => (navigate("/auth"))}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-slate-50 border border-slate-100 text-slate-700 font-semibold text-sm"
               >
                 <User size={16} /> My Account

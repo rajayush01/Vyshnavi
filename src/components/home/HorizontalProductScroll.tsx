@@ -15,6 +15,7 @@
  * changes. Everything else is state feedback. Respects reduced motion.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, {
   useRef,
   useState,
@@ -86,33 +87,23 @@ const ImageWithLoader: React.FC<ImageWithLoaderProps> = ({
   className = "",
   draggable = false,
 }) => {
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
     setError(false);
   }, [src]);
 
   return (
     <span className="gh-image-wrap">
-      {loading && !error && (
-        <span className="gh-image-loader">
-          <span className="gh-spinner" />
-        </span>
-      )}
-
       {error ? (
         <span className="gh-image-error">Image unavailable</span>
       ) : (
-        <img
+        <ProductImage
           src={src}
           alt={alt}
           className={className}
           draggable={draggable}
-          onLoad={() => setLoading(false)}
           onError={() => {
-            setLoading(false);
             setError(true);
           }}
         />
@@ -385,37 +376,13 @@ useEffect(() => {
         .gh-more { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; background: none; border: 0; padding: 0; color: var(--gh-blue); font-weight: 600; font-size: .92rem; cursor: pointer; }
         .gh-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-        /* Image loading indicator */
+        /* Image wrapper */
 .gh-image-wrap {
   position: relative;
   display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
-}
-
-.gh-image-loader {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.65);
-  z-index: 2;
-}
-
-.gh-spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid rgba(30, 95, 168, 0.15);
-  border-top-color: #1E5FA8;
-  border-radius: 50%;
-  animation: gh-spin 0.7s linear infinite;
-}
-
-@keyframes gh-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .gh-image-error {

@@ -10,6 +10,7 @@
  * it falls back to the category's own data.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, { useRef, useState, useEffect } from "react";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -66,29 +67,20 @@ const RotatingCardImage: React.FC<RotatingCardImageProps> = ({
   alt,
   className = "",
 }) => {
-  const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
   return (
     <div className="relative h-40 sm:h-44 w-full flex items-center justify-center">
-      {isLoading && !hasError && (
-        <div className="absolute inset-0 flex items-center justify-center z-10">
-          <div className="w-8 h-8 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
-        </div>
-      )}
-
       {hasError ? (
         <span className="text-xs text-gray-400">
           Image unavailable
         </span>
       ) : (
-        <img
+        <ProductImage
           src={src}
           alt={alt}
           className={className}
-          onLoad={() => setIsLoading(false)}
           onError={() => {
-            setIsLoading(false);
             setHasError(true);
           }}
         />

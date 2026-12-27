@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import ProductImage from "@/components/ui/ProductImage";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import img1 from "../../assets/no-bg.png"
@@ -92,7 +94,7 @@ export default function HeroSection() {
                   fill={slide.blob}
                 />
               </svg>
-              <img
+              <ProductImage
                 src={slide.src}
                 alt={slide.alt}
                 draggable={false}
@@ -149,15 +151,15 @@ export default function HeroSection() {
             Every batch is screened in our ISO 22000:2018 certified plant for adulterants, urea, detergent, and vegetable oil. Zero palm oil, zero preservatives, and zero luxury markups — just safe, honest dairy for every kitchen.
           </p>
 
-          <a
-            href="/products"
+          <Link
+            to="/products"
             className="group mt-10 inline-flex items-center gap-4 rounded-2xl border-2 border-neutral-900 bg-white px-9 py-5 text-xl font-semibold text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
           >
             Shop Our Products
             <svg className="h-6 w-6 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 3v13M6 11l6 6 6-6M5 21h14" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
 

@@ -1,20 +1,25 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  // key changes on every navigation, even /details -> /details
+  const { key, pathname, search } = useLocation();
+  const navigationType = useNavigationType();
+  const previous = useRef({ pathname, search });
 
-  useEffect(() => {
-    // Reset both the document and window scroll position
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant", // or "auto"
-    });
+  useLayoutEffect(() => {
+    const last = previous.current;
+    previous.current = { pathname, search };
 
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }, [pathname]);
+    // Filters on the same page rewrite the URL; don't jump for those
+    const isFilterChange =
+      navigationType === "REPLACE" &&
+      last.pathname === pathname &&
+      last.search !== search;
+    if (isFilterChange) return;
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return null;
 };

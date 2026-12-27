@@ -25,6 +25,7 @@
  * the homepage. Falls back to Georgia / system sans if they are not loaded.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Expand, Images, ShoppingCart, X, Check } from "lucide-react";
@@ -118,7 +119,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           style={{ outlineColor: NAVY }}
         >
           {item.image ? (
-            <img
+            <ProductImage
               src={item.image}
               alt={item.name}
               loading="lazy"
@@ -345,7 +346,7 @@ const Lightbox: React.FC<LightboxProps> = ({ state, onChange }) => {
           className="relative flex w-full items-center justify-center overflow-hidden rounded-2xl shadow-2xl"
           style={{ backgroundColor: "#99BFEB" }}
         >
-          <img
+          <ProductImage
             src={gallery[index]}
             alt={`${name} ${index + 1}`}
             className="max-h-[68vh] w-full object-contain"
@@ -398,7 +399,7 @@ const Lightbox: React.FC<LightboxProps> = ({ state, onChange }) => {
                   opacity: gi === index ? 1 : 0.55,
                 }}
               >
-                <img src={src} alt="" className="h-full w-full object-cover" />
+                <ProductImage src={src} alt="" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import { Routes, Route, Outlet } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import MainLayout from './components/layout/MainLayout';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import NotFound from './pages/NotFound';
 import AboutUs from './pages/AboutUs';
 import DairyLoadingAnimation from './components/ui/Loading';
@@ -21,26 +21,11 @@ import ProductPage from './pages/ProductPage';
 const Home = lazy(() => import('./pages/Home'));
 
 function App() {
-	const [isInitialLoading, setIsInitialLoading] = useState(true);
 	useEffect(() => {
 		if ("scrollRestoration" in window.history) {
 			window.history.scrollRestoration = "manual";
 		}
 	}, []);
-
-	useEffect(() => {
-		// Set a timer to hide initial loading after animation completes
-		const timer = setTimeout(() => {
-			setIsInitialLoading(false);
-		}, 3000); // Adjust this duration based on your loading animation
-
-		return () => clearTimeout(timer);
-	}, []);
-
-	if (isInitialLoading) {
-		return <DairyLoadingAnimation />;
-	}
-
 
 	return (
 		// CartProvider wraps every route so the cart — and the slide-out
@@ -49,9 +34,7 @@ function App() {
 		<CartProvider>
 			<Suspense
 				fallback={
-					<div className="min-h-screen">
-						<DairyLoadingAnimation />
-					</div>
+					<DairyLoadingAnimation />
 				}
 			>
 				<ScrollToTop/>

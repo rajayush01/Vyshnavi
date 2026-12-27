@@ -40,6 +40,7 @@
  *    driving `pillsRef` / `animateTo` — no ref or scroll-into-view bugs.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, {
   useEffect,
   useRef,
@@ -669,7 +670,7 @@ const Portfolio: React.FC = () => {
                   <div className="absolute -bottom-6 w-32 h-6 rounded-full bg-black/40 blur-xl" />
                 )}
                 {item.image ? (
-                  <img
+                  <ProductImage
                     src={item.image}
                     alt={item.name}
                     className="relative w-40 h-52 sm:w-56 sm:h-72 object-contain drop-shadow-2xl"
@@ -739,7 +740,7 @@ const Portfolio: React.FC = () => {
                   }
                   className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden border border-white/10 transition-transform active:scale-95"
                 >
-                  <img
+                  <ProductImage
                     src={src}
                     alt={`${current.name} ${index + 1}`}
                     className="w-full h-full object-cover"
@@ -846,7 +847,7 @@ const Portfolio: React.FC = () => {
               className="relative w-14 h-14 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:scale-110 ring-2 ring-white/10 hover:ring-2 group"
               style={{ ["--tw-ring-color" as any]: `${accent}` }}
             >
-              <img
+              <ProductImage
                 src={src}
                 alt={`${current.name} ${gi + 1}`}
                 className="w-full h-full object-cover"
@@ -899,7 +900,7 @@ const Portfolio: React.FC = () => {
                   activeCategoryKey === "milk" ? "#99BFEB" : "#99BFEB",
               }}
             >
-              <img
+              <ProductImage
                 src={gallery[selectedThumb.index]}
                 alt={`${selectedThumb.name} ${selectedThumb.index + 1}`}
                 className="w-full h-full object-contain max-h-[80vh]"
@@ -959,7 +960,7 @@ const Portfolio: React.FC = () => {
                         opacity: gi === selectedThumb.index ? 1 : 0.55,
                       }}
                     >
-                      <img
+                      <ProductImage
                         src={src}
                         alt={`${selectedThumb.name} ${gi + 1}`}
                         className="w-full h-full object-cover"

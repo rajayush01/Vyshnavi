@@ -68,13 +68,13 @@ const NotFound: React.FC = () => {
             Go back home
           </Link>
 
-          <a
-            href="/contact-us"
+          <Link
+            to="/contact-us"
             className="inline-flex items-center gap-2 bg-white border border-blue-100 text-blue-700 px-7 py-3 rounded-full text-sm font-semibold hover:bg-blue-50 hover:border-blue-200 transition-all duration-300 w-full sm:w-auto justify-center"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Contact support
-          </a>
+          </Link>
         </div>
 
         {/* Divider accent, matching the rest of the site */}

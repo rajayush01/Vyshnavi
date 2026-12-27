@@ -15,6 +15,7 @@
  * product gallery on hover, same as before.
  */
 
+import ProductImage from "@/components/ui/ProductImage";
 import React, { useMemo, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Star, ShoppingCart, Sparkles } from "lucide-react";
@@ -198,7 +199,7 @@ const GheeStore: React.FC = () => {
                 }
               >
                 <div className="absolute w-2/3 h-2/3 rounded-full bg-gradient-to-br from-amber-100/60 to-transparent blur-2xl" />
-                <img
+                <ProductImage
                   key={imgs.primary}
                   src={isHovered ? imgs.hover : imgs.primary}
                   alt={`${product.name} ${variant?.size ?? ""}`.trim()}
