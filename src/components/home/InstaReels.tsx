@@ -323,54 +323,55 @@ export default function InstaReelsGrid() {
       <div className="max-w-[1440px] mx-auto">
 
         {/* HEADER */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-6">
+      {/* HEADER */}
+<div className="flex flex-col mb-8 gap-5">
 
-          <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-blue-100 shadow-sm mb-5">
+  <div>
+    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-blue-100 shadow-sm mb-5">
 
-              <Droplets size={15} className="text-blue-600" />
+      <Droplets size={15} className="text-blue-600" />
 
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
-                @VYSHNAVI_DAIRY • SAHI JAANEGA INDIA
-              </span>
+      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
+        @VYSHNAVI_DAIRY • SAHI JAANEGA INDIA
+      </span>
 
-            </div>
+    </div>
 
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-              See Our Quality & Transparency
-            </h2>
+    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+      See Our Quality & Transparency
+    </h2>
 
-            <p className="text-slate-500 mt-3 text-sm md:text-base">
-              A closer look at the goodness behind every Vyshnavi product.
-            </p>
-          </div>
+    <p className="text-slate-500 mt-3 text-sm md:text-base">
+      A closer look at the goodness behind every Vyshnavi product.
+    </p>
+  </div>
 
-          {/* NAVIGATION ARROWS */}
-          <div className="flex items-center gap-3">
+  {/* NAVIGATION ARROWS */}
+  <div className="flex items-center justify-end gap-3">
 
-            <button
-              onClick={scrollPrev}
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              aria-label="Previous videos"
-              className="w-12 h-12 rounded-full border border-blue-200 bg-white text-blue-700 flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 shadow-sm"
-            >
-              <ChevronLeft size={24} />
-            </button>
+    <button
+      onClick={scrollPrev}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      aria-label="Previous videos"
+      className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-full border border-blue-200 bg-white text-blue-700 flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 shadow-sm"
+    >
+      <ChevronLeft size={22} />
+    </button>
 
-            <button
-              onClick={scrollNext}
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              aria-label="Next videos"
-              className="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/20"
-            >
-              <ChevronRight size={24} />
-            </button>
+    <button
+      onClick={scrollNext}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      aria-label="Next videos"
+      className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/20"
+    >
+      <ChevronRight size={22} />
+    </button>
 
-          </div>
+  </div>
 
-        </div>
+</div>
 
         {/* VIDEO CAROUSEL */}
         <div
