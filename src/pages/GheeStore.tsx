@@ -141,12 +141,7 @@ const GheeStore: React.FC = () => {
 
       {/* Page hero band */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-36 pb-6 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-amber-200 mb-5">
-          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-700">
-            Bilona Method
-          </span>
-        </div>
+  
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600">
             Pure. Traditional. Ghee.
