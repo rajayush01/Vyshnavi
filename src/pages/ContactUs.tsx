@@ -878,13 +878,14 @@ const ContactUs: React.FC = () => {
             >
               Start a Subscription
             </motion.button>
-            <motion.button
-              className="border-2 border-white text-white hover:bg-white hover:text-slate-900 font-semibold py-3 px-8 rounded-full transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Browse Our Products
-            </motion.button>
+         <motion.a
+  href="/products"
+  className="border-2 border-white text-white hover:bg-white hover:text-slate-900 font-semibold py-3 px-8 rounded-full transition-all duration-300 inline-block"
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+>
+  Browse Our Products
+</motion.a>
           </motion.div>
         </div>
       </div>
