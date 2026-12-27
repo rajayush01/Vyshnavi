@@ -1,163 +1,4 @@
 
-
-// import React, { useState, useRef, useEffect } from 'react';
-// import { Heart, MessageCircle, VolumeX, Volume2 } from 'lucide-react';
-
-// const SAMPLE_VIDEOS = [
-//   {
-//     id: 1,
-//     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-//     thumbnail: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=600&fit=crop',
-//     username: '@vyshnavi_dairy',
-//     caption: 'Sahi Jaanega India 🫙 — How to spot palm oil & vanaspati adulteration in ghee. We test every batch so you don\'t have to guess.',
-//     likes: '—',
-//     comments: '—',
-//     avatar: 'https://i.pravatar.cc/150?img=1',
-//   },
-//   {
-//     id: 2,
-//     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-//     thumbnail: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=600&fit=crop',
-//     username: '@vyshnavi_dairy',
-//     caption: 'Sahi Jaanega India 🧀 — Real Milk Malai Paneer vs. Analogue Paneer. What to check on the label before you buy.',
-//     likes: '—',
-//     comments: '—',
-//     avatar: 'https://i.pravatar.cc/150?img=2',
-//   },
-//   {
-//     id: 3,
-//     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-//     thumbnail: 'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=400&h=600&fit=crop',
-//     username: '@vyshnavi_dairy',
-//     caption: 'Sahi Jaanega India 🏭 — Inside our ISO 22000:2018 certified plant in Khammam. From procurement center to sealed pack.',
-//     likes: '—',
-//     comments: '—',
-//     avatar: 'https://i.pravatar.cc/150?img=3',
-//   },
-//   {
-//     id: 4,
-//     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-//     thumbnail: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=600&fit=crop',
-//     username: '@vyshnavi_dairy',
-//     caption: 'Sahi Jaanega India 💰 — Why pure dairy should not cost ₹2,000 a litre. 25+ years of honest pricing for every kitchen.',
-//     likes: '—',
-//     comments: '—',
-//     avatar: 'https://i.pravatar.cc/150?img=4',
-//   },
-// ];
-
-// export default function InstaReelsGrid() {
-//   const [muted, setMuted] = useState(true);
-//   const videoRefs = useRef<{ [key: number]: HTMLVideoElement | null }>({});
-
-//   useEffect(() => {
-//     Object.values(videoRefs.current).forEach(video => {
-//       if (video) {
-//         video.play().catch(err => {
-//           console.log('Autoplay prevented:', err);
-//         });
-//       }
-//     });
-//   }, []);
-
-//   const toggleMute = (e: React.MouseEvent) => {
-//     e.stopPropagation();
-//     setMuted(!muted);
-//   };
-
-//   return (
-//     <div className="py-14 px-4 sm:px-6 lg:px-8">
-//       <div className="max-w-[1440px] mx-auto">
-//         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-3 px-1">
-//           <div>
-//             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-blue-100 mb-4">
-//               <svg width="9" height="11" viewBox="0 0 32 40" fill="none">
-//                 <path d="M16 2 C22 14 28 20 28 28 C28 34.6 22.6 40 16 40 C9.4 40 4 34.6 4 28 C4 20 10 14 16 2 Z" fill="#2563eb" />
-//               </svg>
-//               <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-blue-700">
-//                 @VYSHNAVI_DAIRY • SAHI JAANEGA INDIA
-//               </span>
-//             </div>
-//             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 tracking-tight">
-//               See Our Quality & Transparency in Action
-//             </h2>
-//           </div>
-//         </div>
-
-//         {/* Responsive Grid distributing cards end-to-end */}
-//         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-//           {SAMPLE_VIDEOS.map((video) => (
-//             <div
-//               key={video.id}
-//               className="bg-white rounded-2xl overflow-hidden shadow-[0_15px_35px_-18px_rgba(37,99,235,0.4)] hover:shadow-[0_25px_50px_-15px_rgba(37,99,235,0.5)] hover:-translate-y-1.5 transition-all duration-500 ease-out border border-white w-full"
-//             >
-//               <div className="relative aspect-[9/16] bg-gray-900 w-full">
-//                 <video
-//                   ref={el => { videoRefs.current[video.id] = el; }}
-//                   src={video.url}
-//                   className="w-full h-full object-cover"
-//                   loop
-//                   muted={muted}
-//                   playsInline
-//                   autoPlay
-//                 />
-
-//                 <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-black/60 to-transparent z-10" />
-
-//                 <button
-//                   onClick={toggleMute}
-//                   className="absolute top-3 right-3 z-20 bg-black/50 backdrop-blur-sm p-1.5 rounded-full text-white"
-//                 >
-//                   {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-//                 </button>
-
-//                 <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
-//                   {video.likes !== '—' && (
-//                     <div className="flex items-center gap-1 text-white text-xs font-semibold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
-//                       <Heart size={12} />
-//                       <span>{video.likes}</span>
-//                     </div>
-//                   )}
-//                   {video.comments !== '—' && (
-//                     <div className="flex items-center gap-1 text-white text-xs font-semibold bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
-//                       <MessageCircle size={12} />
-//                       <span>{video.comments}</span>
-//                     </div>
-//                   )}
-//                 </div>
-
-//                 <div className="absolute bottom-3 left-3 right-3 z-20">
-//                   <div className="flex items-center gap-2 mb-2">
-//                     <div className="w-6 h-6 rounded-full overflow-hidden border border-white flex-shrink-0">
-//                       <img src={video.avatar} alt={video.username} className="w-full h-full object-cover" />
-//                     </div>
-//                     <span className="text-white text-xs font-semibold truncate">{video.username}</span>
-//                   </div>
-//                   <p className="text-white text-xs line-clamp-2">{video.caption}</p>
-//                 </div>
-//               </div>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import React, { useEffect, useRef, useState } from "react";
 import {
   Heart,
@@ -323,18 +164,16 @@ export default function InstaReelsGrid() {
       <div className="max-w-[1440px] mx-auto">
 
         {/* HEADER */}
-      {/* HEADER */}
-<div className="flex flex-col mb-8 gap-5">
+{/* HEADER */}
+<div className="mb-8">
 
-  <div>
-    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-blue-100 shadow-sm mb-5">
+  <div className="min-w-0">
+    <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-blue-100 shadow-sm mb-4 max-w-full">
+      <Droplets size={15} className="text-blue-600 shrink-0" />
 
-      <Droplets size={15} className="text-blue-600" />
-
-      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
+      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-blue-700">
         @VYSHNAVI_DAIRY • SAHI JAANEGA INDIA
       </span>
-
     </div>
 
     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
@@ -347,26 +186,22 @@ export default function InstaReelsGrid() {
   </div>
 
   {/* NAVIGATION ARROWS */}
-  <div className="flex items-center justify-end gap-3">
+  <div className="flex items-center justify-end gap-2 mt-5">
 
     <button
       onClick={scrollPrev}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       aria-label="Previous videos"
-      className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-full border border-blue-200 bg-white text-blue-700 flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 shadow-sm"
+      className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full border border-blue-200 bg-white text-blue-700 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all shadow-sm"
     >
-      <ChevronLeft size={22} />
+      <ChevronLeft size={20} />
     </button>
 
     <button
       onClick={scrollNext}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       aria-label="Next videos"
-      className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/20"
+      className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-all shadow-lg"
     >
-      <ChevronRight size={22} />
+      <ChevronRight size={20} />
     </button>
 
   </div>
