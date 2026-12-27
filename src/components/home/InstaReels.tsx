@@ -246,13 +246,6 @@ export default function InstaReelsGrid() {
                     {/* TOP GRADIENT */}
                     <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
 
-                    {/* VIDEO NUMBER */}
-                    <div className="absolute top-3 left-3 z-10">
-                      <span className="bg-black/45 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider px-3 py-1.5 rounded-full">
-                        REEL {String(video.id).padStart(2, "0")}
-                      </span>
-                    </div>
-
                     {/* MUTE BUTTON */}
                     <button
                       onClick={toggleMute}
