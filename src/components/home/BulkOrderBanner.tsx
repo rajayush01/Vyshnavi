@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import { BirdsDoodle, SunDoodle } from "./Shared";
+import {SunDoodle } from "./Shared";
 
 export default function BulkOrderBanner() {
   return (
     <section className="relative px-6 pb-24 pt-10 text-center font-body">
       <SunDoodle className="absolute right-[8%] top-6 hidden h-24 w-24 md:block" />
-      <BirdsDoodle className="absolute bottom-10 left-[8%] hidden h-10 w-24 md:block" />
       <h2 className="mx-auto max-w-2xl font-display text-3xl leading-tight tracking-[0.06em] text-[#1B2430] sm:text-4xl">
         BUYING FOR A SHOP, CATERER OR A BIG FAMILY?
       </h2>
